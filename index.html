@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Josh Winson | Official Artist Page</title>
+  <meta name="description" content="Official artist page for Josh Winson. Listen on Spotify.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #1db954, #1ed760);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #b3b3b3;
+      margin-bottom: 2rem;
+    }
+    .spotify-embed {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(29, 185, 84, 0.2);
+    }
+    .spotify-embed iframe {
+      width: 100%;
+      height: 380px;
+      border: none;
+    }
+    .links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #1db954;
+      color: #000;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover {
+      background: #1ed760;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1db954;
+      color: #1db954;
+    }
+    .btn-outline:hover {
+      background: #1db954;
+      color: #000;
+    }
+    footer {
+      margin-top: auto;
+      padding-top: 3rem;
+      color: #666;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Josh Winson</h1>
+    <p class="subtitle">Official Artist Page</p>
+
+    <div class="spotify-embed">
+      <iframe
+        src="https://open.spotify.com/embed/artist/3JFxJJuGldHhTrGVNib03f?utm_source=generator&theme=0"
+        width="100%"
+        height="380"
+        frameBorder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="links">
+      <a class="btn" href="https://open.spotify.com/artist/3JFxJJuGldHhTrGVNib03f" target="_blank" rel="noopener">Listen on Spotify</a>
+      <a class="btn btn-outline" href="https://github.com/WinoWongo2024/josh-winson-artist" target="_blank" rel="noopener">Source on GitHub</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>Josh Winson &middot; Artist Page</p>
+  </footer>
+</body>
+</html>
