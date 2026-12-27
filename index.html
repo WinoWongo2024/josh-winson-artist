@@ -264,6 +264,19 @@
     .disc-card:hover { transform: translateY(-5px); }
     .disc-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: var(--gold); }
     .disc-card span { font-size: 0.8rem; color: #aaa; }
+    .listen-btn {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.45rem 1.2rem;
+      background: linear-gradient(135deg, var(--green), #17a34a);
+      color: #000;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .listen-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(29,185,84,0.4); }
     .notify form {
       display: flex;
       gap: 0.5rem;
@@ -413,14 +426,18 @@
         <h2 class="section-title">Releases</h2>
         <div class="disc-grid">
           <div class="disc-card">
+            <img src="cover-frequences.jpg" alt="Frequences cover art" style="width:100%;border-radius:12px;margin-bottom:0.8rem;aspect-ratio:1;">
             <h3>Frequences</h3>
-            <span>Single &middot; 28 Dec 2026</span>
-            <p style="margin-top:0.5rem;font-size:0.85rem;">Disco / Tech House</p>
+            <span>Single · 28 Dec 2026</span>
+            <p style="margin-top:0.4rem;font-size:0.85rem;color:#ccc;">Disco / Tech House</p>
+            <a href="https://open.spotify.com/artist/3JFxJJuGldHhTrGVNib03f" target="_blank" rel="noopener" class="listen-btn">Listen</a>
           </div>
           <div class="disc-card">
+            <div style="width:100%;aspect-ratio:1;background:linear-gradient(135deg,#7b2cbf,#1db954);border-radius:12px;margin-bottom:0.8rem;display:flex;align-items:center;justify-content:center;font-size:2rem;">♪</div>
             <h3>@LookingFourPpl</h3>
             <span>Previous</span>
-            <p style="margin-top:0.5rem;font-size:0.85rem;">Remix</p>
+            <p style="margin-top:0.4rem;font-size:0.85rem;color:#ccc;">Remix</p>
+            <a href="https://open.spotify.com/artist/3JFxJJuGldHhTrGVNib03f" target="_blank" rel="noopener" class="listen-btn">Listen</a>
           </div>
         </div>
       </div>
