@@ -499,6 +499,10 @@
 
   <footer>
     <p>Josh Winson &middot; Official Artist Page</p>
+    <p style="margin-top:0.6rem;">
+      <a href="/cookies" style="color:#888;margin:0 0.7rem;text-decoration:none;">Cookies</a>
+      <a href="/privacy" style="color:#888;margin:0 0.7rem;text-decoration:none;">Privacy</a>
+    </p>
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -560,20 +564,18 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Visitor counter
-    const COUNTER_KEY = 'joshwinson-co-uk-visitors';
+    // Visitor counter (approximate — independent of Google Analytics)
+    const COUNTER_KEY = 'joshwinson-co-uk-visitors-v2';
     async function updateVisitorCount() {
       try {
-        const hasCounted = sessionStorage.getItem('visitorCounted');
-        let res;
-        if (!hasCounted) {
-          res = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/${COUNTER_KEY}`);
-          sessionStorage.setItem('visitorCounted', '1');
-        } else {
-          res = await fetch(`https://countapi.mileshilliard.com/api/v1/get/${COUNTER_KEY}`);
-        }
+        const counted = sessionStorage.getItem('visitorCounted');
+        const url = counted
+          ? `https://api.countapi.xyz/get/${COUNTER_KEY}`
+          : `https://api.countapi.xyz/hit/${COUNTER_KEY}`;
+        const res = await fetch(url);
         const data = await res.json();
-        const count = data.value || data.count || 0;
+        if (!counted) sessionStorage.setItem('visitorCounted', '1');
+        const count = data.value || 0;
         document.getElementById('visitorThanks').textContent =
           `Thanks for visiting! You're visitor #${Number(count).toLocaleString()}`;
       } catch (e) {
