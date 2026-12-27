@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Josh Winson | Official Artist Page</title>
-  <meta name="description" content="Official artist page for Josh Winson. Listen on Spotify.">
+  <meta name="description" content="Official artist page for Josh Winson. New single Frequences dropping 28 Dec 2026.">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -49,6 +49,85 @@
       max-width: 720px;
       margin: 0 auto;
       padding: 0 1.5rem 4rem;
+    }
+    /* Release Promo */
+    .release-promo {
+      background: linear-gradient(135deg, #1db954 0%, #191414 100%);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(29, 185, 84, 0.3);
+    }
+    .release-promo::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+    .release-badge {
+      display: inline-block;
+      background: #000;
+      color: #1db954;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .release-promo h2 {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      margin-bottom: 0.4rem;
+      position: relative;
+    }
+    .release-meta {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0 1rem;
+      position: relative;
+    }
+    .countdown-unit {
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      padding: 0.75rem 0.6rem;
+      min-width: 70px;
+    }
+    .countdown-unit .num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: block;
+      line-height: 1;
+    }
+    .countdown-unit .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+    .release-details {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 1rem;
+      position: relative;
     }
     .bio {
       background: #161616;
@@ -119,10 +198,30 @@
   <section class="hero">
     <img id="artistImage" class="artist-image" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174e86af7e829b8c13048a58035" alt="Josh Winson">
     <h1>Josh Winson</h1>
-    <div class="stats" id="stats">Loading stats…</div>
+    <div class="stats"><span>11</span> followers on Spotify</div>
   </section>
 
   <div class="container">
+    <!-- New Release Promo -->
+    <div class="release-promo">
+      <div class="release-badge">New Single</div>
+      <h2>Frequences</h2>
+      <p class="release-meta">Disco / Tech House &middot; Dropping Tomorrow</p>
+
+      <div class="countdown" id="countdown">
+        <div class="countdown-unit"><span class="num" id="days">--</span><span class="label">Days</span></div>
+        <div class="countdown-unit"><span class="num" id="hours">--</span><span class="label">Hours</span></div>
+        <div class="countdown-unit"><span class="num" id="mins">--</span><span class="label">Mins</span></div>
+        <div class="countdown-unit"><span class="num" id="secs">--</span><span class="label">Secs</span></div>
+      </div>
+
+      <p class="release-details">
+        Release date: 28 December 2026<br>
+        Label: Josh Winson &middot; Language: English<br>
+        UPC: 8721711233861 &middot; &copy; 2026 Josh Winson
+      </p>
+    </div>
+
     <div class="bio">
       <h2>About</h2>
       <p>Josh Winson, a newly established artist, gained prominence in 2021 by creating remixes of music from various global sources. In May 2025, Winson decided to share this work with the world, featuring songs such as “@LookingFourPpl” and others. We trust that you will find this new artist’s music enjoyable.</p>
@@ -151,26 +250,31 @@
   </footer>
 
   <script>
-    // Pull live artist data (no API key needed)
-    async function loadArtistData() {
-      try {
-        const res = await fetch('https://spotify.xwolf.space/api/artist/3JFxJJuGldHhTrGVNib03f');
-        if (!res.ok) throw new Error('API unavailable');
-        const data = await res.json();
-        const artist = data.artist;
+    // Countdown to 28 Dec 2026 00:00 UTC
+    const releaseDate = new Date('2026-12-28T00:00:00Z').getTime();
 
-        if (artist.thumbnail) {
-          document.getElementById('artistImage').src = artist.thumbnail;
-        }
-        if (artist.followers !== undefined) {
-          document.getElementById('stats').innerHTML =
-            `<span>${artist.followers.toLocaleString()}</span> followers on Spotify`;
-        }
-      } catch (e) {
-        document.getElementById('stats').textContent = 'Official Artist Page';
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = releaseDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<div style="font-size:1.4rem;font-weight:700;">Out Now!</div>';
+        return;
       }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('secs').textContent = String(secs).padStart(2, '0');
     }
-    loadArtistData();
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
