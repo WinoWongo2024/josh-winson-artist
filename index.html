@@ -376,12 +376,6 @@
       }
     }
   </style>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQ3VTKBN"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
 </head>
 <body>
   <canvas id="particles"></canvas>
@@ -617,5 +611,43 @@
       });
     };
   </script>
+
+  <div id="cookie-banner" style="display:none; position:fixed; bottom:0; left:0; right:0; background:rgba(18,10,32,0.95); backdrop-filter:blur(12px); border-top:1px solid rgba(157,78,221,0.3); padding:1.2rem 1.5rem; z-index:300; text-align:center;">
+    <p style="margin:0 0 0.8rem; font-size:0.95rem; color:#e0e0e0;">We use cookies for analytics to improve the site. See our <a href="/cookies" style="color:#1ed760;">Cookies Policy</a> and <a href="/privacy" style="color:#1ed760;">Privacy Policy</a>.</p>
+    <button onclick="acceptCookies()" style="background:linear-gradient(135deg,#1db954,#17a34a); color:#000; border:none; padding:0.6rem 1.4rem; border-radius:50px; font-weight:700; margin:0 0.4rem; cursor:pointer;">Accept</button>
+    <button onclick="rejectCookies()" style="background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.2); padding:0.6rem 1.4rem; border-radius:50px; font-weight:600; margin:0 0.4rem; cursor:pointer;">Reject</button>
+  </div>
+
+<script>
+(function(){
+  function loadGTM(){
+    if(window.gtmLoaded) return;
+    window.gtmLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KQ3VTKBN';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+  }
+  window.acceptCookies = function(){
+    localStorage.setItem('cookieConsent','accepted');
+    document.getElementById('cookie-banner').style.display = 'none';
+    loadGTM();
+  };
+  window.rejectCookies = function(){
+    localStorage.setItem('cookieConsent','rejected');
+    document.getElementById('cookie-banner').style.display = 'none';
+  };
+  var consent = localStorage.getItem('cookieConsent');
+  if(consent === 'accepted'){
+    loadGTM();
+  } else if(!consent){
+    document.getElementById('cookie-banner').style.display = 'block';
+  }
+})();
+</script>
 </body>
 </html>
