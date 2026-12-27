@@ -394,10 +394,11 @@
       <div class="notify">
         <h2 class="section-title">Get Notified</h2>
         <p style="text-align:center;color:#ccc;">Be the first to know when Frequences drops.</p>
-        <form action="https://formspree.io/f/xplaceholder" method="POST" onsubmit="alert('Thanks! (Connect Formspree for real emails)'); return false;">
-          <input type="email" name="email" placeholder="Your email" required>
-          <button type="submit">Notify Me</button>
+        <form onsubmit="return false;">
+          <input type="email" name="email" placeholder="Currently unavailable" disabled style="opacity:0.6; cursor:not-allowed;">
+          <button type="button" disabled style="opacity:0.6; cursor:not-allowed;">Currently Unavailable</button>
         </form>
+        <p style="text-align:center;color:#888;font-size:0.85rem;margin-top:0.8rem;">Currently unavailable</p>
       </div>
     </section>
 
