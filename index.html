@@ -268,6 +268,32 @@
     }
     .spotify-embed iframe { width: 100%; height: 380px; border: none; }
     footer { text-align: center; padding: 3rem 1rem; color: #555; font-size: 0.85rem; }
+    .visitor-thanks {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--gold-soft);
+      min-height: 1.4em;
+    }
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.4s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
     .fade-in {
       opacity: 0;
       transform: translateY(30px);
@@ -303,6 +329,7 @@
     <h1>Josh Winson</h1>
     <div class="stats"><span>11</span> followers on Spotify</div>
     <a class="follow-btn" href="https://open.spotify.com/artist/3JFxJJuGldHhTrGVNib03f" target="_blank" rel="noopener">Follow on Spotify</a>
+    <div class="visitor-thanks" id="visitorThanks">Thanks for visiting...</div>
   </section>
 
   <div class="container">
@@ -391,6 +418,8 @@
     <p>Josh Winson &middot; Official Artist Page</p>
   </footer>
 
+  <div class="toast" id="toast"></div>
+
   <script>
     // Particles
     const canvas = document.getElementById('particles');
@@ -448,18 +477,54 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
+    // Visitor counter (countapi.mileshilliard.com)
+    const COUNTER_KEY = 'joshwinson-co-uk-visitors';
+    async function updateVisitorCount() {
+      try {
+        const hasCounted = sessionStorage.getItem('visitorCounted');
+        let res;
+        if (!hasCounted) {
+          res = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/${COUNTER_KEY}`);
+          sessionStorage.setItem('visitorCounted', '1');
+        } else {
+          res = await fetch(`https://countapi.mileshilliard.com/api/v1/get/${COUNTER_KEY}`);
+        }
+        const data = await res.json();
+        const count = data.value || data.count || 0;
+        document.getElementById('visitorThanks').textContent =
+          `Thanks for visiting! You're visitor #${Number(count).toLocaleString()}`;
+      } catch (e) {
+        document.getElementById('visitorThanks').textContent = 'Thanks for visiting!';
+      }
+    }
+    updateVisitorCount();
+
+    // Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
     // Share
     const pageUrl = encodeURIComponent(location.href);
     const text = encodeURIComponent('Frequences by Josh Winson drops tomorrow! Disco / Tech House. Countdown is live →');
     document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${text}&url=${pageUrl}`;
     document.getElementById('shareFacebook').href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
     document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${text}%20${pageUrl}`;
+
+    document.getElementById('shareTwitter').addEventListener('click', () => showToast('Thanks for sharing!'));
+    document.getElementById('shareFacebook').addEventListener('click', () => showToast('Thanks for sharing!'));
+    document.getElementById('shareWhatsApp').addEventListener('click', () => showToast('Thanks for sharing!'));
+
     document.getElementById('copyLink').onclick = () => {
       navigator.clipboard.writeText(location.href).then(() => {
         const btn = document.getElementById('copyLink');
         const orig = btn.textContent;
         btn.textContent = 'Copied!';
         setTimeout(() => btn.textContent = orig, 2000);
+        showToast('Thanks for sharing!');
       });
     };
   </script>
