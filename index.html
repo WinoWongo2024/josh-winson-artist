@@ -527,6 +527,10 @@
       outline-offset: 3px;
     }
     .btn:focus-visible { outline: 2px solid #fff; }
+  nav { flex-wrap: wrap; gap: 0.4rem; }
+    nav a, .lang-menu button { white-space: nowrap; }
+    .section-title, h1, h2, p { word-wrap: break-word; overflow-wrap: break-word; }
+    .lang-menu { flex-shrink: 0; }
   </style>
   </head>
 <body>
@@ -538,6 +542,7 @@
     <a href="#whats-next" data-i18n="next">Next</a>
     <a href="#music" data-i18n="music">Music</a>
     <a href="#notify" data-i18n="notify">Notify</a>
+    
   </nav>
 
   <section class="hero fade-in">
@@ -695,19 +700,7 @@
       <a href="/terms" style="color:#bbb;margin:0 0.8rem;text-decoration:none;font-size:0.85rem;" data-i18n="terms">Terms</a>
       <a href="#" id="manageCookies" style="color:#bbb;margin:0 0.8rem;text-decoration:none;font-size:0.85rem;" data-i18n="manageCookies">Manage cookies</a>
     </p>
-    <div class="lang-menu" style="margin-top:0.8rem;position:relative;display:inline-block;">
-      <button id="langBtn" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#ddd;border-radius:20px;padding:0.4rem 0.9rem;font-size:0.8rem;cursor:pointer;">
-        <span id="langFlag">🇬🇧</span> <span id="langName">English</span> ▾
-      </button>
-      <div id="langDropdown" style="display:none;position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:#1a1228;border:1px solid rgba(255,215,0,0.2);border-radius:12px;padding:0.4rem;min-width:140px;z-index:100;">
-        <a href="#" data-lang="en" style="display:block;padding:0.4rem 0.6rem;color:#ddd;text-decoration:none;font-size:0.85rem;border-radius:8px;">🇬🇧 English</a>
-        <a href="#" data-lang="fr" style="display:block;padding:0.4rem 0.6rem;color:#ddd;text-decoration:none;font-size:0.85rem;border-radius:8px;">🇫🇷 Français</a>
-        <a href="#" data-lang="de" style="display:block;padding:0.4rem 0.6rem;color:#ddd;text-decoration:none;font-size:0.85rem;border-radius:8px;">🇩🇪 Deutsch</a>
-        <a href="#" data-lang="es" style="display:block;padding:0.4rem 0.6rem;color:#ddd;text-decoration:none;font-size:0.85rem;border-radius:8px;">🇪🇸 Español</a>
-        <a href="#" data-lang="pt" style="display:block;padding:0.4rem 0.6rem;color:#ddd;text-decoration:none;font-size:0.85rem;border-radius:8px;">🇵🇹 Português</a>
-        <a href="#" data-lang="it" style="display:block;padding:0.4rem 0.6rem;color:#ddd;text-decoration:none;font-size:0.85rem;border-radius:8px;">🇮🇹 Italiano</a>
-      </div>
-    </div>
+    
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -959,35 +952,51 @@ document.getElementById('manageCookies')?.addEventListener('click', e => {
 
 <script>
 const translations = {
-  en: { name: 'English', flag: '🇬🇧', follow: 'Follow on Spotify', about: 'About', music: 'Music', notify: 'Notify', next: 'Next', release: 'Release', stayUpdated: 'Stay Updated', getNotified: 'Get notified about new releases and updates.', comingSoon: 'Coming Soon', emailSoon: 'Email list launching soon — follow on Spotify in the meantime.', manageCookies: 'Manage cookies', terms: 'Terms', privacy: 'Privacy', cookies: 'Cookies' },
-  fr: { name: 'Français', flag: '🇫🇷', follow: 'Suivre sur Spotify', about: 'À propos', music: 'Musique', notify: 'Notifier', next: 'Suite', release: 'Sortie', stayUpdated: 'Restez informé', getNotified: 'Soyez informé des nouvelles sorties et mises à jour.', comingSoon: 'Bientôt disponible', emailSoon: 'Liste e-mail bientôt disponible — suivez sur Spotify en attendant.', manageCookies: 'Gérer les cookies', terms: 'Conditions', privacy: 'Confidentialité', cookies: 'Cookies' },
-  de: { name: 'Deutsch', flag: '🇩🇪', follow: 'Auf Spotify folgen', about: 'Über', music: 'Musik', notify: 'Benachrichtigen', next: 'Als Nächstes', release: 'Veröffentlichung', stayUpdated: 'Auf dem Laufenden bleiben', getNotified: 'Erhalte Benachrichtigungen über neue Veröffentlichungen.', comingSoon: 'Demnächst', emailSoon: 'E-Mail-Liste kommt bald — folge vorerst auf Spotify.', manageCookies: 'Cookies verwalten', terms: 'Nutzungsbedingungen', privacy: 'Datenschutz', cookies: 'Cookies' },
-  es: { name: 'Español', flag: '🇪🇸', follow: 'Seguir en Spotify', about: 'Acerca de', music: 'Música', notify: 'Notificar', next: 'Siguiente', release: 'Lanzamiento', stayUpdated: 'Mantente actualizado', getNotified: 'Recibe notificaciones sobre nuevos lanzamientos.', comingSoon: 'Próximamente', emailSoon: 'Lista de correo próximamente — síguenos en Spotify mientras tanto.', manageCookies: 'Gestionar cookies', terms: 'Términos', privacy: 'Privacidad', cookies: 'Cookies' },
-  pt: { name: 'Português', flag: '🇵🇹', follow: 'Seguir no Spotify', about: 'Sobre', music: 'Música', notify: 'Notificar', next: 'Próximo', release: 'Lançamento', stayUpdated: 'Fique atualizado', getNotified: 'Receba notificações sobre novos lançamentos.', comingSoon: 'Em breve', emailSoon: 'Lista de e-mail em breve — siga no Spotify enquanto isso.', manageCookies: 'Gerenciar cookies', terms: 'Termos', privacy: 'Privacidade', cookies: 'Cookies' },
-  it: { name: 'Italiano', flag: '🇮🇹', follow: 'Segui su Spotify', about: 'Informazioni', music: 'Musica', notify: 'Notifica', next: 'Prossimo', release: 'Uscita', stayUpdated: 'Resta aggiornato', getNotified: 'Ricevi notifiche su nuove uscite e aggiornamenti.', comingSoon: 'Prossimamente', emailSoon: 'Lista e-mail in arrivo — segui su Spotify nel frattempo.', manageCookies: 'Gestisci cookie', terms: 'Termini', privacy: 'Privacy', cookies: 'Cookie' }
+  en: { flag:'🇬🇧', name:'English', release:'Release', about:'About', next:'Next', music:'Music', notify:'Notify', follow:'Follow on Spotify', stayUpdated:'Stay Updated', getNotified:'Get notified about new releases and updates.', comingSoon:'Coming Soon', emailSoon:'Email list launching soon — follow on Spotify in the meantime.', manageCookies:'Manage cookies', terms:'Terms', privacy:'Privacy', cookies:'Cookies', whatsNext:'What’s Next', releases:'Releases', latestRelease:'Latest Release', outNow:'Out Now', listen:'Listen on Spotify' },
+  fr: { flag:'🇫🇷', name:'Français', release:'Sortie', about:'À propos', next:'Suite', music:'Musique', notify:'Notifier', follow:'Suivre sur Spotify', stayUpdated:'Restez informé', getNotified:'Soyez informé des nouvelles sorties et mises à jour.', comingSoon:'Bientôt disponible', emailSoon:'Liste e-mail bientôt disponible — suivez sur Spotify en attendant.', manageCookies:'Gérer les cookies', terms:'Conditions', privacy:'Confidentialité', cookies:'Cookies', whatsNext:'À venir', releases:'Sorties', latestRelease:'Dernière sortie', outNow:'Disponible', listen:'Écouter sur Spotify' },
+  de: { flag:'🇩🇪', name:'Deutsch', release:'Veröffentlichung', about:'Über', next:'Als Nächstes', music:'Musik', notify:'Benachrichtigen', follow:'Auf Spotify folgen', stayUpdated:'Auf dem Laufenden bleiben', getNotified:'Erhalte Benachrichtigungen über neue Veröffentlichungen.', comingSoon:'Demnächst', emailSoon:'E-Mail-Liste kommt bald — folge vorerst auf Spotify.', manageCookies:'Cookies verwalten', terms:'Nutzungsbedingungen', privacy:'Datenschutz', cookies:'Cookies', whatsNext:'Als Nächstes', releases:'Veröffentlichungen', latestRelease:'Neueste Veröffentlichung', outNow:'Jetzt verfügbar', listen:'Auf Spotify hören' },
+  es: { flag:'🇪🇸', name:'Español', release:'Lanzamiento', about:'Acerca de', next:'Siguiente', music:'Música', notify:'Notificar', follow:'Seguir en Spotify', stayUpdated:'Mantente actualizado', getNotified:'Recibe notificaciones sobre nuevos lanzamientos.', comingSoon:'Próximamente', emailSoon:'Lista de correo próximamente — síguenos en Spotify mientras tanto.', manageCookies:'Gestionar cookies', terms:'Términos', privacy:'Privacidad', cookies:'Cookies', whatsNext:'Qué sigue', releases:'Lanzamientos', latestRelease:'Último lanzamiento', outNow:'Disponible', listen:'Escuchar en Spotify' },
+  pt: { flag:'🇵🇹', name:'Português', release:'Lançamento', about:'Sobre', next:'Próximo', music:'Música', notify:'Notificar', follow:'Seguir no Spotify', stayUpdated:'Fique atualizado', getNotified:'Receba notificações sobre novos lançamentos.', comingSoon:'Em breve', emailSoon:'Lista de e-mail em breve — siga no Spotify enquanto isso.', manageCookies:'Gerenciar cookies', terms:'Termos', privacy:'Privacidade', cookies:'Cookies', whatsNext:'O que vem a seguir', releases:'Lançamentos', latestRelease:'Último lançamento', outNow:'Disponível', listen:'Ouvir no Spotify' },
+  it: { flag:'🇮🇹', name:'Italiano', release:'Uscita', about:'Informazioni', next:'Prossimo', music:'Musica', notify:'Notifica', follow:'Segui su Spotify', stayUpdated:'Resta aggiornato', getNotified:'Ricevi notifiche su nuove uscite e aggiornamenti.', comingSoon:'Prossimamente', emailSoon:'Lista e-mail in arrivo — segui su Spotify nel frattempo.', manageCookies:'Gestisci cookie', terms:'Termini', privacy:'Privacy', cookies:'Cookie', whatsNext:'Prossimi passi', releases:'Uscite', latestRelease:'Ultima uscita', outNow:'Disponibile', listen:'Ascolta su Spotify' }
 };
+
+function detectLang() {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  if (tz.includes('Paris') || tz.includes('Brussels') || tz.includes('Africa/Algiers')) return 'fr';
+  if (tz.includes('Berlin') || tz.includes('Vienna') || tz.includes('Zurich')) return 'de';
+  if (tz.includes('Madrid') || tz.includes('Mexico') || tz.includes('Buenos_Aires')) return 'es';
+  if (tz.includes('Lisbon') || tz.includes('Sao_Paulo')) return 'pt';
+  if (tz.includes('Rome') || tz.includes('Milan')) return 'it';
+  return 'en';
+}
 
 function applyLang(code) {
   const t = translations[code] || translations.en;
   localStorage.setItem('siteLang', code);
-  document.getElementById('langFlag').textContent = t.flag;
-  document.getElementById('langName').textContent = t.name;
-  // Update key elements
+  const flagEl = document.getElementById('langFlag');
+  if (flagEl) flagEl.textContent = t.flag;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (t[key]) el.textContent = t[key];
   });
-  document.getElementById('langDropdown').style.display = 'none';
+  const dd = document.getElementById('langDropdown');
+  if (dd) dd.style.display = 'none';
 }
 
-document.getElementById('langBtn')?.addEventListener('click', () => {
+document.getElementById('langBtn')?.addEventListener('click', e => {
+  e.stopPropagation();
   const dd = document.getElementById('langDropdown');
-  dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+  if (dd) dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+});
+document.addEventListener('click', () => {
+  const dd = document.getElementById('langDropdown');
+  if (dd) dd.style.display = 'none';
 });
 document.querySelectorAll('#langDropdown a').forEach(a => {
-  a.addEventListener('click', e => { e.preventDefault(); applyLang(a.dataset.lang); });
+  a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); applyLang(a.dataset.lang); });
 });
-applyLang(localStorage.getItem('siteLang') || 'en');
-</script>
-</body>
+
+const saved = localStorage.getItem('siteLang');
+applyLang(saved || detectLang());
+</script></body>
 </html>
