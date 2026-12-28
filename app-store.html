@@ -19,8 +19,13 @@
     .info p { color:#aaa; font-size:0.9rem; margin-top:0.2rem; }
     .rating { display:flex; align-items:center; gap:0.4rem; margin-top:0.4rem; font-size:0.85rem; color:#ffd700; }
     .stars { letter-spacing:1px; }
-    .install-btn { display:block; width:100%; background:linear-gradient(135deg,var(--purple),var(--green)); color:#fff; border:none; border-radius:12px; padding:0.85rem; font-size:1rem; font-weight:700; cursor:pointer; margin:1.2rem 0; text-align:center; text-decoration:none; }
-    .install-btn:disabled { opacity:0.6; cursor:not-allowed; }
+    .install-btn { display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; background:linear-gradient(135deg,var(--purple),var(--green)); color:#fff; border:none; border-radius:12px; padding:0.85rem; font-size:1rem; font-weight:700; cursor:pointer; margin:1.2rem 0; text-align:center; text-decoration:none; position:relative; }
+    .install-btn:disabled { opacity:0.7; cursor:not-allowed; }
+    .install-btn.update { background:linear-gradient(135deg,#ffd700,#ff8c00); color:#000; }
+    .spinner { width:18px; height:18px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; display:none; }
+    .install-btn.loading .spinner { display:inline-block; }
+    .install-btn.loading .btn-text { opacity:0.6; }
+    @keyframes spin { to { transform:rotate(360deg); } }
     .meta { display:flex; justify-content:space-between; font-size:0.8rem; color:#888; margin-bottom:1.5rem; }
     .section { background:var(--card); border-radius:16px; padding:1.1rem; margin-bottom:1rem; border:1px solid rgba(255,255,255,0.08); }
     .section h2 { font-size:1rem; margin-bottom:0.5rem; color:var(--gold); }
@@ -40,9 +45,12 @@
         <div class="rating"><span class="stars">★★★★★</span> <span>5.0</span></div>
       </div>
     </div>
-    <button class="install-btn" id="installBtn">Get</button>
+    <button class="install-btn" id="installBtn">
+      <span class="spinner"></span>
+      <span class="btn-text">Get</span>
+    </button>
     <div class="meta">
-      <span>Version 1.0.0</span>
+      <span>Version 1.0.1</span>
       <span>Free</span>
       <span>PWA</span>
     </div>
@@ -52,7 +60,7 @@
     </div>
     <div class="section">
       <h2>What’s New</h2>
-      <p>Version 1.0.0 — Initial release with latest single Frequences, bio, and releases.</p>
+      <p>Version 1.0.1 — Improved install flow with loading state and update detection.</p>
     </div>
     <div class="section">
       <h2>Information</h2>
@@ -60,23 +68,85 @@
     </div>
   </div>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
-    let deferredPrompt;
     const btn = document.getElementById('installBtn');
+    const btnText = btn.querySelector('.btn-text');
+    let deferredPrompt;
+    let updateAvailable = false;
+
+    function setLoading(on) {
+      btn.classList.toggle('loading', on);
+      btn.disabled = on;
+    }
+
+    function setButton(text, isUpdate = false) {
+      btnText.textContent = text;
+      btn.classList.toggle('update', isUpdate);
+    }
+
+    // Service worker + update detection
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then(reg => {
+        // Check for updates
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              updateAvailable = true;
+              setButton('Update', true);
+            }
+          });
+        });
+        // If already waiting
+        if (reg.waiting) {
+          updateAvailable = true;
+          setButton('Update', true);
+        }
+      }).catch(() => {});
+
+      // Listen for controller change (after update applied)
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (updateAvailable) {
+          window.location.reload();
+        }
+      });
+    }
+
+    // Install prompt
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
       deferredPrompt = e;
-      btn.textContent = 'Install';
-      btn.disabled = false;
+      if (!updateAvailable) setButton('Install');
     });
+
+    // Already installed detection (rough)
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      if (!updateAvailable) setButton('Open');
+    }
+
     btn.addEventListener('click', async () => {
+      if (updateAvailable) {
+        setLoading(true);
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({ type: 'SKIP_WAITING' });
+        }
+        setTimeout(() => { setLoading(false); setButton('Updated'); }, 1500);
+        return;
+      }
+
       if (deferredPrompt) {
+        setLoading(true);
         deferredPrompt.prompt();
         const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') btn.textContent = 'Installed';
-        deferredPrompt = null;
+        setLoading(false);
+        if (outcome === 'accepted') {
+          setButton('Installed');
+          deferredPrompt = null;
+        } else {
+          setButton('Install');
+        }
+      } else if (btnText.textContent === 'Open') {
+        window.location.href = '/';
       } else {
         alert('To install: use your browser menu and choose “Add to Home Screen” or “Install app”.');
       }
