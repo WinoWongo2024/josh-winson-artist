@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://countapi.mileshilliard.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' https:; connect-src 'self' https://countapi.mileshilliard.com https://www.google-analytics.com; frame-src https://open.spotify.com; object-src 'none'; base-uri 'self';">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Frequences by Josh Winson | Disco / Tech House | Out Now</title>
   <meta name="description" content="Listen to Frequences by Josh Winson. New Disco / Tech House single out now on Spotify. Official artist site.">
@@ -444,7 +445,7 @@
       background-clip: text;
       color: transparent;
     }
-    .follower-label { color: #aaa; }
+    .follower-label { color: #bbb; }
     .social-links {
       display: flex;
       gap: 0.6rem;
@@ -521,6 +522,11 @@
         transition-duration: 0.01ms !important;
       }
     }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .btn:focus-visible { outline: 2px solid #fff; }
   </style>
 </head>
 <body>
@@ -535,7 +541,7 @@
   </nav>
 
   <section class="hero fade-in">
-    <img id="artistImage" class="artist-image" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174e86af7e829b8c13048a58035" alt="Josh Winson artist photo">
+    <img id="artistImage" loading="lazy" class="artist-image" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174e86af7e829b8c13048a58035" alt="Josh Winson artist photo">
     <h1>Josh Winson</h1>
     <div class="stats">
       <span class="follower-count">11</span>
@@ -553,7 +559,7 @@
   
   <section class="latest-release fade-in delay-1">
     <div class="latest-inner">
-      <img src="cover-frequences.jpg" alt="Frequences cover" class="latest-cover">
+      <img src="cover-frequences.jpg" loading="lazy" alt="Frequences cover" class="latest-cover">
       <div class="latest-info">
         <span class="latest-badge">Latest Release</span>
         <h2>Frequences</h2>
@@ -628,7 +634,7 @@
       <div class="bio">
         <h2 class="section-title">What’s Next</h2>
         <p>Frequences is out now. More original music is on the way — follow on Spotify and socials so you don’t miss the next drop.</p>
-        <p style="margin-top:0.6rem;color:#ccc;font-size:0.95rem;">Josh is focused on building a steady catalogue of Disco and Tech House tracks.</p>
+        <p style="margin-top:0.6rem;color:#ddd;font-size:0.95rem;">Josh is focused on building a steady catalogue of Disco and Tech House tracks.</p>
       </div>
     </section>
 
@@ -637,17 +643,17 @@
         <h2 class="section-title">Releases</h2>
         <div class="disc-grid">
           <div class="disc-card">
-            <img src="cover-frequences.jpg" alt="Frequences cover art" style="width:100%;border-radius:12px;margin-bottom:0.8rem;aspect-ratio:1;">
+            <img src="cover-frequences.jpg" loading="lazy" alt="Frequences cover art" style="width:100%;border-radius:12px;margin-bottom:0.8rem;aspect-ratio:1;">
             <h3>Frequences</h3>
             <span>Single · 28 Dec 2026</span>
-            <p style="margin-top:0.4rem;font-size:0.85rem;color:#ccc;">Disco / Tech House</p>
+            <p style="margin-top:0.4rem;font-size:0.85rem;color:#ddd;">Disco / Tech House</p>
             <a href="https://open.spotify.com/track/712BeAvJqQK1fT9qgJqhY2" target="_blank" rel="noopener" class="listen-btn">Listen</a>
           </div>
           <div class="disc-card">
             <div style="width:100%;aspect-ratio:1;background:linear-gradient(135deg,#7b2cbf,#1db954);border-radius:12px;margin-bottom:0.8rem;display:flex;align-items:center;justify-content:center;font-size:2rem;">♪</div>
             <h3>@LookingFourPpl</h3>
             <span>Previous</span>
-            <p style="margin-top:0.4rem;font-size:0.85rem;color:#ccc;">Remix</p>
+            <p style="margin-top:0.4rem;font-size:0.85rem;color:#ddd;">Remix</p>
             <a href="https://open.spotify.com/track/4FVYAKQ4X43EKCflr0JRZ0" target="_blank" rel="noopener" class="listen-btn">Listen</a>
           </div>
         </div>
@@ -657,12 +663,12 @@
     <section id="notify" class="section">
       <div class="notify">
         <h2 class="section-title">Stay Updated</h2>
-        <p style="text-align:center;color:#ccc;">Get notified about new releases and updates.</p>
+        <p style="text-align:center;color:#ddd;">Get notified about new releases and updates.</p>
         <form onsubmit="return false;">
           <input type="email" name="email" placeholder="Email signup coming soon" disabled style="opacity:0.6; cursor:not-allowed;">
           <button type="button" disabled style="opacity:0.6; cursor:not-allowed;">Coming Soon</button>
         </form>
-        <p style="text-align:center;color:#888;font-size:0.85rem;margin-top:0.8rem;">Email list launching soon — follow on Spotify in the meantime.</p>
+        <p style="text-align:center;color:#999;font-size:0.85rem;margin-top:0.8rem;">Email list launching soon — follow on Spotify in the meantime.</p>
       </div>
     </section>
 
@@ -683,8 +689,8 @@
   <footer>
     <p>Josh Winson &middot; Official Artist Page</p>
     <p style="margin-top:0.7rem;">
-      <a href="/cookies" style="color:#aaa;margin:0 0.8rem;text-decoration:none;font-size:0.85rem;">Cookies</a>
-      <a href="/privacy" style="color:#aaa;margin:0 0.8rem;text-decoration:none;font-size:0.85rem;">Privacy</a>
+      <a href="/cookies" style="color:#bbb;margin:0 0.8rem;text-decoration:none;font-size:0.85rem;">Cookies</a>
+      <a href="/privacy" style="color:#bbb;margin:0 0.8rem;text-decoration:none;font-size:0.85rem;">Privacy</a>
     </p>
   </footer>
 
@@ -741,14 +747,24 @@
       try {
         const hasCounted = sessionStorage.getItem('visitorCounted');
         let res;
-        if (!hasCounted) {
-          res = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/${COUNTER_KEY}`);
-          sessionStorage.setItem('visitorCounted', '1');
-        } else {
-          res = await fetch(`https://countapi.mileshilliard.com/api/v1/get/${COUNTER_KEY}`);
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+        try {
+          if (!hasCounted) {
+            res = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/${COUNTER_KEY}`, { signal: controller.signal });
+            sessionStorage.setItem('visitorCounted', '1');
+          } else {
+            res = await fetch(`https://countapi.mileshilliard.com/api/v1/get/${COUNTER_KEY}`, { signal: controller.signal });
+          }
+          clearTimeout(timeout);
+          const data = await res.json();
+        const count = data.value || data.v || 0;
+        } catch (e) {
+          clearTimeout(timeout);
+          document.getElementById('visitorThanks').textContent = 'Thanks for visiting';
+          return;
         }
-        const data = await res.json();
-        const count = data.value || data.count || 0;
+        const count = data.value || data.v || 0;alue || data.count || 0;
         document.getElementById('visitorThanks').textContent =
           `Thanks for visiting! You're visitor #${Number(count).toLocaleString()}`;
       } catch (e) {
