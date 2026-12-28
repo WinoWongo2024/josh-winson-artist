@@ -931,5 +931,13 @@
 })();
 </script>
 
+<script>
+document.getElementById('manageCookies')?.addEventListener('click', e => {
+  e.preventDefault();
+  localStorage.removeItem('cookieConsent');
+  const banner = document.getElementById('cookie-banner');
+  if (banner) banner.style.display = 'flex';
+});
+</script>
 </body>
 </html>
