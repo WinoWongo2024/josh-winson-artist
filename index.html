@@ -147,6 +147,58 @@
       transition: all 0.25s;
     }
     .follow-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(29, 185, 84, 0.5); }
+    .nye-card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 1.8rem 1.2rem;
+      border: 1px solid rgba(157, 78, 221, 0.25);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .nye-scene {
+      position: relative;
+      height: 180px;
+      margin: 1rem auto;
+      max-width: 420px;
+    }
+    .skyline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      color: #1a1228;
+      transition: color 0.5s;
+    }
+    .nye-dark .skyline { color: #0a0612; }
+    .clock-wrap {
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 90px;
+    }
+    .clock { width: 100%; height: 100%; color: var(--gold); }
+    .fireworks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .fw-burst {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      animation: burst 1.2s ease-out forwards;
+    }
+    @keyframes burst {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(8); opacity: 0; }
+    }
     .proof-strip {
       text-align: center;
       margin: 0.5rem auto 1.5rem;
@@ -484,6 +536,7 @@
   <canvas id="particles"></canvas>
 
   <nav>
+    <a href="#nye">NYE</a>
     <a href="#release">Release</a>
     <a href="#about">About</a>
     <a href="#whats-next">Next</a>
@@ -577,6 +630,35 @@
     </section>
 
     
+    
+  <section id="nye" class="section fade-in">
+    <div class="nye-card">
+      <h2 class="section-title">New Year in London</h2>
+      <p style="text-align:center;color:#ccc;margin-bottom:1rem;">Big Ben · Real time</p>
+      <div class="nye-scene">
+        <svg class="skyline" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax meet">
+          <path fill="currentColor" d="M0 100 L0 70 L20 70 L20 50 L30 50 L30 70 L50 70 L50 40 L65 40 L65 70 L90 70 L90 30 L100 30 L100 15 L110 15 L110 30 L120 30 L120 70 L150 70 L150 45 L170 45 L170 70 L200 70 L200 25 L215 25 L215 10 L225 10 L225 25 L240 25 L240 70 L270 70 L270 55 L290 55 L290 70 L320 70 L320 35 L340 35 L340 70 L370 70 L370 60 L390 60 L390 70 L400 70 L400 100 Z"/>
+          <!-- Big Ben tower -->
+          <rect x="185" y="20" width="18" height="55" fill="currentColor"/>
+          <polygon points="185,20 194,5 203,20" fill="currentColor"/>
+          <rect x="188" y="28" width="12" height="12" fill="#07040e" opacity="0.6"/>
+        </svg>
+        <div class="clock-wrap">
+          <svg class="clock" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="50" cy="50" r="42" fill="rgba(7,4,14,0.8)"/>
+            <line id="hour" x1="50" y1="50" x2="50" y2="28" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
+            <line id="min" x1="50" y1="50" x2="50" y2="18" stroke="#1ed760" stroke-width="2" stroke-linecap="round"/>
+            <line id="sec" x1="50" y1="50" x2="50" y2="15" stroke="#fff" stroke-width="1"/>
+            <circle cx="50" cy="50" r="2" fill="#ffd700"/>
+          </svg>
+        </div>
+        <div id="fireworks" class="fireworks"></div>
+      </div>
+      <p id="nye-message" style="text-align:center;margin-top:1rem;color:var(--gold-soft);font-weight:600;">Counting down to the New Year</p>
+    </div>
+  </section>
+
     <section id="whats-next" class="section fade-in">
       <div class="bio">
         <h2 class="section-title">What’s Next</h2>
@@ -787,6 +869,65 @@
     btn.style.display = window.scrollY > 400 ? 'block' : 'none';
   });
   btn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+})();
+</script>
+
+<script>
+(function(){
+  const hourEl = document.getElementById('hour');
+  const minEl = document.getElementById('min');
+  const secEl = document.getElementById('sec');
+  const msg = document.getElementById('nye-message');
+  const scene = document.querySelector('.nye-scene');
+  const fw = document.getElementById('fireworks');
+  if (!hourEl) return;
+
+  function updateClock() {
+    const now = new Date();
+    const h = now.getHours() % 12;
+    const m = now.getMinutes();
+    const s = now.getSeconds();
+    const hDeg = (h * 30) + (m * 0.5);
+    const mDeg = m * 6;
+    const sDeg = s * 6;
+    hourEl.setAttribute('transform', `rotate(${hDeg} 50 50)`);
+    minEl.setAttribute('transform', `rotate(${mDeg} 50 50)`);
+    secEl.setAttribute('transform', `rotate(${sDeg} 50 50)`);
+
+    // New Year logic (2026-12-31 / 2027-01-01)
+    const isNYE = (now.getMonth() === 11 && now.getDate() === 31) || (now.getMonth() === 0 && now.getDate() === 1);
+    if (isNYE) {
+      scene.classList.add('nye-dark');
+      if (now.getHours() === 0 && now.getMinutes() === 0 && now.getSeconds() < 5) {
+        msg.textContent = 'Happy New Year!';
+        launchFireworks();
+      } else if (now.getMonth() === 11 && now.getDate() === 31 && now.getHours() >= 22) {
+        msg.textContent = 'Almost midnight…';
+      } else {
+        msg.textContent = 'Happy New Year from London';
+      }
+    } else {
+      msg.textContent = 'Big Ben · Real time';
+    }
+  }
+
+  function launchFireworks() {
+    if (fw.children.length > 0) return;
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'fw-burst';
+        el.style.left = (30 + Math.random() * 40) + '%';
+        el.style.top = (20 + Math.random() * 40) + '%';
+        el.style.background = ['#ffd700','#1ed760','#9d4edd','#fff'][Math.floor(Math.random()*4)];
+        fw.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }, i * 150);
+    }
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
 })();
 </script>
 </body>
