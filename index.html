@@ -147,6 +147,25 @@
       transition: all 0.25s;
     }
     .follow-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(29, 185, 84, 0.5); }
+    .proof-strip {
+      text-align: center;
+      margin: 0.5rem auto 1.5rem;
+      padding: 0 1.25rem;
+    }
+    .proof-inner {
+      display: inline-flex;
+      gap: 0.6rem;
+      align-items: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,215,0,0.15);
+      border-radius: 50px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.85rem;
+      color: #ddd;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .proof-inner .dot { color: var(--gold); }
     .latest-release {
       max-width: 800px;
       margin: -1rem auto 2rem;
@@ -463,6 +482,7 @@
   <nav>
     <a href="#release">Release</a>
     <a href="#about">About</a>
+    <a href="#whats-next">Next</a>
     <a href="#music">Music</a>
     <a href="#notify">Notify</a>
   </nav>
@@ -493,6 +513,17 @@
       </div>
     </div>
   </section>
+
+  
+  <div class="proof-strip fade-in">
+    <div class="proof-inner">
+      <span>New single out now</span>
+      <span class="dot">·</span>
+      <span>Disco / Tech House</span>
+      <span class="dot">·</span>
+      <span>Available on Spotify</span>
+    </div>
+  </div>
 
   <div class="container">
     <section id="release" class="section fade-in delay-1">
@@ -541,6 +572,15 @@
       </div>
     </section>
 
+    
+    <section id="whats-next" class="section fade-in">
+      <div class="bio">
+        <h2 class="section-title">What’s Next</h2>
+        <p>Frequences is out now. More original music is on the way — follow on Spotify and socials so you don’t miss the next drop.</p>
+        <p style="margin-top:0.6rem;color:#ccc;font-size:0.95rem;">Josh is focused on building a steady catalogue of Disco and Tech House tracks.</p>
+      </div>
+    </section>
+
     <section id="music" class="section fade-in delay-3">
       <div class="discography">
         <h2 class="section-title">Releases</h2>
@@ -565,13 +605,13 @@
 
     <section id="notify" class="section">
       <div class="notify">
-        <h2 class="section-title">Get Notified</h2>
-        <p style="text-align:center;color:#ccc;">Be the first to know when Frequences drops.</p>
+        <h2 class="section-title">Stay Updated</h2>
+        <p style="text-align:center;color:#ccc;">Get notified about new releases and updates.</p>
         <form onsubmit="return false;">
-          <input type="email" name="email" placeholder="Currently unavailable" disabled style="opacity:0.6; cursor:not-allowed;">
-          <button type="button" disabled style="opacity:0.6; cursor:not-allowed;">Currently Unavailable</button>
+          <input type="email" name="email" placeholder="Email signup coming soon" disabled style="opacity:0.6; cursor:not-allowed;">
+          <button type="button" disabled style="opacity:0.6; cursor:not-allowed;">Coming Soon</button>
         </form>
-        <p style="text-align:center;color:#888;font-size:0.85rem;margin-top:0.8rem;">Currently unavailable</p>
+        <p style="text-align:center;color:#888;font-size:0.85rem;margin-top:0.8rem;">Email list launching soon — follow on Spotify in the meantime.</p>
       </div>
     </section>
 
