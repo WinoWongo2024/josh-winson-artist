@@ -159,7 +159,7 @@
     }
     .nye-scene {
       position: relative;
-      height: 180px;
+      height: 220px;
       margin: 1rem auto;
       max-width: 420px;
     }
@@ -628,58 +628,91 @@
       <h2 class="section-title">New Year in London</h2>
       <p style="text-align:center;color:#ccc;margin-bottom:1rem;">Big Ben · Real time</p>
       <div class="nye-scene">
-        <svg class="skyline" viewBox="0 0 500 140" preserveAspectRatio="xMidYMax meet">
-          <!-- Buildings -->
-          <path fill="currentColor" d="M0 120 L0 85 L25 85 L25 60 L40 60 L40 85 L70 85 L70 45 L90 45 L90 85 L130 85 L130 35 L150 35 L150 85 L190 85 L190 55 L210 55 L210 85 L250 85 L250 40 L275 40 L275 85 L320 85 L320 50 L345 50 L345 85 L390 85 L390 65 L420 65 L420 85 L460 85 L460 70 L500 70 L500 120 Z"/>
-          <!-- Big Ben tower (smaller, right-of-centre) -->
-          <g class="bigben">
-            <rect x="228" y="28" width="14" height="70" fill="currentColor"/>
-            <polygon points="228,28 235,12 242,28" fill="currentColor"/>
-            <!-- Clock face area -->
-            <circle cx="235" cy="48" r="9" fill="#07040e" stroke="currentColor" stroke-width="0.8"/>
-            <!-- Roman numerals (simplified) -->
-            <text x="235" y="42" text-anchor="middle" font-size="3.2" fill="#ffd700" font-family="serif">XII</text>
-            <text x="242" y="51" text-anchor="middle" font-size="3.2" fill="#ffd700" font-family="serif">III</text>
-            <text x="235" y="58" text-anchor="middle" font-size="3.2" fill="#ffd700" font-family="serif">VI</text>
-            <text x="228" y="51" text-anchor="middle" font-size="3.2" fill="#ffd700" font-family="serif">IX</text>
-            <!-- Hands (no second hand) -->
-            <line id="hour" x1="235" y1="48" x2="235" y2="41" stroke="#ffd700" stroke-width="1.2" stroke-linecap="round"/>
-            <line id="min" x1="235" y1="48" x2="235" y2="39" stroke="#1ed760" stroke-width="0.9" stroke-linecap="round"/>
-            <circle cx="235" cy="48" r="0.8" fill="#ffd700"/>
+        <svg class="skyline" viewBox="0 0 600 200" preserveAspectRatio="xMidYMax meet">
+          <!-- Sky -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0a0618"/>
+              <stop offset="60%" stop-color="#1a1030"/>
+              <stop offset="100%" stop-color="#2a1848"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="200" fill="url(#skyGrad)"/>
+          <!-- Distant buildings -->
+          <path fill="#15102a" d="M0 160 L0 110 L30 110 L30 90 L50 90 L50 110 L80 110 L80 70 L110 70 L110 110 L150 110 L150 80 L180 80 L180 110 L220 110 L220 60 L250 60 L250 110 L290 110 L290 85 L320 85 L320 110 L360 110 L360 75 L400 75 L400 110 L440 110 L440 95 L480 95 L480 110 L520 110 L520 100 L560 100 L560 110 L600 110 L600 160 Z"/>
+          <!-- Foreground buildings with windows/lights -->
+          <g fill="#1a1228">
+            <rect x="20" y="100" width="40" height="60"/>
+            <rect x="80" y="70" width="50" height="90"/>
+            <rect x="150" y="90" width="35" height="70"/>
+            <rect x="380" y="85" width="45" height="75"/>
+            <rect x="450" y="100" width="30" height="60"/>
+            <rect x="500" y="80" width="55" height="80"/>
           </g>
-          <!-- London Eye (left side) -->
-          <g class="londoneye" transform="translate(70,55)">
-            <circle cx="0" cy="0" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/>
-            <line x1="0" y1="0" x2="0" y2="-28" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="14" y2="-24" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="24" y2="-14" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="28" y2="0" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="24" y2="14" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="14" y2="24" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="0" y2="28" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="-14" y2="24" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="-24" y2="14" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="-28" y2="0" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="-24" y2="-14" stroke="currentColor" stroke-width="0.6"/>
-            <line x1="0" y1="0" x2="-14" y2="-24" stroke="currentColor" stroke-width="0.6"/>
+          <!-- City lights (windows) -->
+          <g fill="#ffd700" opacity="0.7">
+            <rect x="28" y="110" width="3" height="4"/><rect x="35" y="110" width="3" height="4"/><rect x="42" y="110" width="3" height="4"/>
+            <rect x="28" y="120" width="3" height="4"/><rect x="35" y="120" width="3" height="4"/><rect x="42" y="120" width="3" height="4"/>
+            <rect x="88" y="80" width="3" height="4"/><rect x="96" y="80" width="3" height="4"/><rect x="104" y="80" width="3" height="4"/><rect x="112" y="80" width="3" height="4"/>
+            <rect x="88" y="90" width="3" height="4"/><rect x="96" y="90" width="3" height="4"/><rect x="104" y="90" width="3" height="4"/>
+            <rect x="158" y="100" width="3" height="4"/><rect x="166" y="100" width="3" height="4"/>
+            <rect x="388" y="95" width="3" height="4"/><rect x="396" y="95" width="3" height="4"/><rect x="404" y="95" width="3" height="4"/>
+            <rect x="508" y="90" width="3" height="4"/><rect x="516" y="90" width="3" height="4"/><rect x="524" y="90" width="3" height="4"/><rect x="532" y="90" width="3" height="4"/>
+            <rect x="508" y="100" width="3" height="4"/><rect x="516" y="100" width="3" height="4"/><rect x="524" y="100" width="3" height="4"/>
+          </g>
+          <!-- Big Ben (larger, central-right) -->
+          <g class="bigben">
+            <rect x="270" y="40" width="22" height="100" fill="#1a1228"/>
+            <polygon points="270,40 281,15 292,40" fill="#1a1228"/>
+            <circle cx="281" cy="65" r="12" fill="#07040e" stroke="#ffd700" stroke-width="1"/>
+            <text x="281" y="58" text-anchor="middle" font-size="4" fill="#ffd700" font-family="serif">XII</text>
+            <text x="290" y="69" text-anchor="middle" font-size="4" fill="#ffd700" font-family="serif">III</text>
+            <text x="281" y="78" text-anchor="middle" font-size="4" fill="#ffd700" font-family="serif">VI</text>
+            <text x="272" y="69" text-anchor="middle" font-size="4" fill="#ffd700" font-family="serif">IX</text>
+            <line id="hour" x1="281" y1="65" x2="281" y2="55" stroke="#ffd700" stroke-width="1.6" stroke-linecap="round"/>
+            <line id="min" x1="281" y1="65" x2="281" y2="52" stroke="#1ed760" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="281" cy="65" r="1.2" fill="#ffd700"/>
+          </g>
+          <!-- London Eye (larger, left) -->
+          <g class="londoneye" transform="translate(140,90)">
+            <!-- Outer rim with lights -->
+            <circle cx="0" cy="0" r="42" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.8"/>
+            <circle cx="0" cy="0" r="42" fill="none" stroke="#1ed760" stroke-width="0.6" opacity="0.5"/>
+            <!-- Spokes / axles with lights -->
+            <g stroke="#ffd700" stroke-width="0.8" opacity="0.7">
+              <line x1="0" y1="0" x2="0" y2="-42"/>
+              <line x1="0" y1="0" x2="21" y2="-36"/>
+              <line x1="0" y1="0" x2="36" y2="-21"/>
+              <line x1="0" y1="0" x2="42" y2="0"/>
+              <line x1="0" y1="0" x2="36" y2="21"/>
+              <line x1="0" y1="0" x2="21" y2="36"/>
+              <line x1="0" y1="0" x2="0" y2="42"/>
+              <line x1="0" y1="0" x2="-21" y2="36"/>
+              <line x1="0" y1="0" x2="-36" y2="21"/>
+              <line x1="0" y1="0" x2="-42" y2="0"/>
+              <line x1="0" y1="0" x2="-36" y2="-21"/>
+              <line x1="0" y1="0" x2="-21" y2="-36"/>
+            </g>
+            <!-- Hub light -->
+            <circle cx="0" cy="0" r="3" fill="#ffd700" opacity="0.9"/>
             <!-- Baskets -->
             <g id="baskets">
-              <circle class="basket" cx="0" cy="-28" r="2.2" fill="#9d4edd"/>
-              <circle class="basket" cx="14" cy="-24" r="2.2" fill="#1ed760"/>
-              <circle class="basket" cx="24" cy="-14" r="2.2" fill="#ffd700"/>
-              <circle class="basket" cx="28" cy="0" r="2.2" fill="#9d4edd"/>
-              <circle class="basket" cx="24" cy="14" r="2.2" fill="#1ed760"/>
-              <circle class="basket" cx="14" cy="24" r="2.2" fill="#ffd700"/>
-              <circle class="basket" cx="0" cy="28" r="2.2" fill="#9d4edd"/>
-              <circle class="basket" cx="-14" cy="24" r="2.2" fill="#1ed760"/>
-              <circle class="basket" cx="-24" cy="14" r="2.2" fill="#ffd700"/>
-              <circle class="basket" cx="-28" cy="0" r="2.2" fill="#9d4edd"/>
-              <circle class="basket" cx="-24" cy="-14" r="2.2" fill="#1ed760"/>
-              <circle class="basket" cx="-14" cy="-24" r="2.2" fill="#ffd700"/>
+              <circle class="basket" cx="0" cy="-42" r="3" fill="#9d4edd"/>
+              <circle class="basket" cx="21" cy="-36" r="3" fill="#1ed760"/>
+              <circle class="basket" cx="36" cy="-21" r="3" fill="#ffd700"/>
+              <circle class="basket" cx="42" cy="0" r="3" fill="#9d4edd"/>
+              <circle class="basket" cx="36" cy="21" r="3" fill="#1ed760"/>
+              <circle class="basket" cx="21" cy="36" r="3" fill="#ffd700"/>
+              <circle class="basket" cx="0" cy="42" r="3" fill="#9d4edd"/>
+              <circle class="basket" cx="-21" cy="36" r="3" fill="#1ed760"/>
+              <circle class="basket" cx="-36" cy="21" r="3" fill="#ffd700"/>
+              <circle class="basket" cx="-42" cy="0" r="3" fill="#9d4edd"/>
+              <circle class="basket" cx="-36" cy="-21" r="3" fill="#1ed760"/>
+              <circle class="basket" cx="-21" cy="-36" r="3" fill="#ffd700"/>
             </g>
-            <!-- Support -->
-            <line x1="0" y1="28" x2="-8" y2="45" stroke="currentColor" stroke-width="1"/>
-            <line x1="0" y1="28" x2="8" y2="45" stroke="currentColor" stroke-width="1"/>
+            <!-- Support legs -->
+            <line x1="0" y1="42" x2="-12" y2="70" stroke="#1a1228" stroke-width="2"/>
+            <line x1="0" y1="42" x2="12" y2="70" stroke="#1a1228" stroke-width="2"/>
           </g>
         </svg>
         <div id="fireworks" class="fireworks"></div>
@@ -928,8 +961,8 @@
     const m = now.getMinutes();
     const hDeg = (h * 30) + (m * 0.5);
     const mDeg = m * 6;
-    hourEl.setAttribute('transform', `rotate(${hDeg} 235 48)`);
-    minEl.setAttribute('transform', `rotate(${mDeg} 235 48)`);
+    hourEl.setAttribute('transform', `rotate(${hDeg} 281 65)`);
+    minEl.setAttribute('transform', `rotate(${mDeg} 281 65)`);
 
     // New Year logic (2026-12-31 / 2027-01-01)
     const isNYE = (now.getMonth() === 11 && now.getDate() === 31) || (now.getMonth() === 0 && now.getDate() === 1);
