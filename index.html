@@ -939,5 +939,23 @@ document.getElementById('manageCookies')?.addEventListener('click', e => {
   if (banner) banner.style.display = 'flex';
 });
 </script>
+
+<script>
+const langNotes = {
+  en: 'English',
+  fr: 'Français — Politique de cookies et confidentialité disponibles en anglais',
+  de: 'Deutsch — Cookie- und Datenschutzrichtlinien auf Englisch verfügbar',
+  es: 'Español — Política de cookies y privacidad disponibles en inglés'
+};
+function setLang(code) {
+  localStorage.setItem('siteLang', code);
+  const note = document.getElementById('regionNote');
+  if (note) note.textContent = langNotes[code] || langNotes.en;
+}
+(function(){
+  const saved = localStorage.getItem('siteLang') || 'en';
+  setLang(saved);
+})();
+</script>
 </body>
 </html>
