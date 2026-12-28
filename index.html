@@ -528,8 +528,7 @@
     }
     .btn:focus-visible { outline: 2px solid #fff; }
   </style>
-  <link rel="manifest" href="/manifest.json">
-</head>
+  </head>
 <body>
   <canvas id="particles"></canvas>
 
@@ -932,9 +931,5 @@
 })();
 </script>
 
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
-}
-</script></body>
+</body>
 </html>
