@@ -624,20 +624,16 @@
     
     
   <section id="nye" class="section fade-in">
-    <div class="nye-card">
+    <div class="nye-card" id="nyeCard">
       <h2 class="section-title">New Year in London</h2>
-      <p style="text-align:center;color:#ccc;margin-bottom:1rem;">Big Ben · Real time</p>
-      <div class="nye-scene" style="background:#0a0618; border-radius:16px; overflow:hidden; position:relative;">
-        <img src="london-silhouette.jpg" alt="London skyline" style="width:100%; height:auto; display:block; mix-blend-mode:lighten; filter:invert(1) brightness(0.4) contrast(1.2);" />
-        <!-- Overlay clock on Big Ben face (approximate position) -->
-        <!-- Lights on London Eye -->
+      <p id="nye-message" style="text-align:center;color:#ccc;margin-bottom:0.6rem;">Big Ben · Real time</p>
+      <div class="nye-scene" id="nyeScene" style="border-radius:16px; overflow:hidden; position:relative; min-height:180px;">
+        <img src="london-silhouette.jpg" alt="London skyline" style="width:100%; height:auto; display:block; mix-blend-mode:lighten; filter:invert(1) brightness(0.45) contrast(1.1);" />
         <div id="fireworks" class="fireworks"></div>
-        <div style="position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(7,4,14,0.5));"></div>
       </div>
-        <div style="position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(transparent,rgba(7,4,14,0.6));"></div>
+      <div id="nye-countdown" style="text-align:center;margin-top:1rem;font-size:1.1rem;color:var(--gold-soft);font-weight:600;">
+        Loading countdown…
       </div>
-      </div>
-      <p id="nye-message" style="text-align:center;margin-top:1rem;color:var(--gold-soft);font-weight:600;">Counting down to the New Year</p>
     </div>
   </section>
 
@@ -929,6 +925,74 @@
 
   updateClock();
   setInterval(updateClock, 1000);
+})();
+</script>
+
+<script>
+(function(){
+  const scene = document.getElementById('nyeScene');
+  const msg = document.getElementById('nye-message');
+  const countdownEl = document.getElementById('nye-countdown');
+  const fw = document.getElementById('fireworks');
+  if (!scene) return;
+
+  function updateDayNight() {
+    const h = new Date().getHours();
+    let sky;
+    if (h >= 6 && h < 8) sky = 'linear-gradient(180deg,#1a1030,#3a2050,#6a4080)'; // dawn
+    else if (h >= 8 && h < 17) sky = 'linear-gradient(180deg,#4a6fa5,#87ceeb,#b0d4f1)'; // day
+    else if (h >= 17 && h < 20) sky = 'linear-gradient(180deg,#2a1848,#6a3060,#c06040)'; // dusk
+    else sky = 'linear-gradient(180deg,#050310,#0a0618,#1a1030)'; // night
+    scene.style.background = sky;
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const nye = new Date(now.getFullYear(), 11, 31, 23, 59, 59); // 31 Dec 23:59:59
+    if (now > nye) {
+      // After NYE, target next year
+      nye.setFullYear(now.getFullYear() + 1);
+    }
+    const diff = nye - now;
+    if (diff <= 0) {
+      countdownEl.textContent = 'Happy New Year!';
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hrs = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    countdownEl.textContent = days + 'd ' + hrs + 'h ' + mins + 'm ' + secs + 's to New Year';
+  }
+
+  function checkMidnight() {
+    const now = new Date();
+    if (now.getMonth() === 0 && now.getDate() === 1 && now.getHours() === 0 && now.getMinutes() === 0 && now.getSeconds() < 8) {
+      msg.textContent = 'Happy New Year!';
+      if (fw && fw.children.length === 0) {
+        for (let i = 0; i < 16; i++) {
+          setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'fw-burst';
+            el.style.left = (20 + Math.random() * 60) + '%';
+            el.style.top = (15 + Math.random() * 50) + '%';
+            el.style.background = ['#ffd700','#1ed760','#9d4edd','#fff'][Math.floor(Math.random()*4)];
+            fw.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+          }, i * 180);
+        }
+      }
+    } else if (now.getMonth() === 11 && now.getDate() === 31 && now.getHours() >= 22) {
+      msg.textContent = 'Almost midnight…';
+    } else {
+      msg.textContent = 'Big Ben · Real time';
+    }
+  }
+
+  updateDayNight();
+  updateCountdown();
+  checkMidnight();
+  setInterval(() => { updateDayNight(); updateCountdown(); checkMidnight(); }, 1000);
 })();
 </script>
 </body>
