@@ -627,48 +627,10 @@
     <div class="nye-card">
       <h2 class="section-title">New Year in London</h2>
       <p style="text-align:center;color:#ccc;margin-bottom:1rem;">Big Ben · Real time</p>
-      <div class="nye-scene" style="background:#0a0618; border-radius:16px; overflow:hidden; position:relative; min-height:200px;">
-        <img src="london-silhouette.jpg" alt="London skyline" style="width:100%; height:auto; display:block; mix-blend-mode:screen; filter:invert(1) brightness(0.3);" />
+      <div class="nye-scene" style="background:#0a0618; border-radius:16px; overflow:hidden; position:relative;">
+        <img src="london-silhouette.jpg" alt="London skyline" style="width:100%; height:auto; display:block; mix-blend-mode:lighten; filter:invert(1) brightness(0.4) contrast(1.2);" />
         <!-- Overlay clock on Big Ben face (approximate position) -->
-        <div class="bb-clock" style="position:absolute; left:42%; top:32%; width:38px; height:38px; transform:translate(-50%,-50%);">
-          <svg viewBox="0 0 100 100" width="100%" height="100%">
-            <circle cx="50" cy="50" r="46" fill="rgba(7,4,14,0.85)" stroke="#ffd700" stroke-width="2"/>
-            <text x="50" y="28" text-anchor="middle" font-size="10" fill="#ffd700" font-family="serif">XII</text>
-            <text x="78" y="54" text-anchor="middle" font-size="10" fill="#ffd700" font-family="serif">III</text>
-            <text x="50" y="82" text-anchor="middle" font-size="10" fill="#ffd700" font-family="serif">VI</text>
-            <text x="22" y="54" text-anchor="middle" font-size="10" fill="#ffd700" font-family="serif">IX</text>
-            <line id="hour" x1="50" y1="50" x2="50" y2="28" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
-            <line id="min" x1="50" y1="50" x2="50" y2="20" stroke="#1ed760" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="50" cy="50" r="2.5" fill="#ffd700"/>
-          </svg>
-        </div>
         <!-- Lights on London Eye -->
-        <div class="eye-lights" style="position:absolute; right:6%; top:22%; width:80px; height:80px; transform:translate(50%,-50%);">
-          <svg viewBox="0 0 100 100" width="100%" height="100%">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
-            <g id="eye-spokes" stroke="#ffd700" stroke-width="0.8" opacity="0.5">
-              <line x1="50" y1="50" x2="50" y2="8"/>
-              <line x1="50" y1="50" x2="78" y2="22"/>
-              <line x1="50" y1="50" x2="92" y2="50"/>
-              <line x1="50" y1="50" x2="78" y2="78"/>
-              <line x1="50" y1="50" x2="50" y2="92"/>
-              <line x1="50" y1="50" x2="22" y2="78"/>
-              <line x1="50" y1="50" x2="8" y2="50"/>
-              <line x1="50" y1="50" x2="22" y2="22"/>
-            </g>
-            <g id="eye-baskets">
-              <circle class="basket" cx="50" cy="8" r="3.5" fill="#9d4edd"/>
-              <circle class="basket" cx="78" cy="22" r="3.5" fill="#1ed760"/>
-              <circle class="basket" cx="92" cy="50" r="3.5" fill="#ffd700"/>
-              <circle class="basket" cx="78" cy="78" r="3.5" fill="#9d4edd"/>
-              <circle class="basket" cx="50" cy="92" r="3.5" fill="#1ed760"/>
-              <circle class="basket" cx="22" cy="78" r="3.5" fill="#ffd700"/>
-              <circle class="basket" cx="8" cy="50" r="3.5" fill="#9d4edd"/>
-              <circle class="basket" cx="22" cy="22" r="3.5" fill="#1ed760"/>
-            </g>
-            <circle cx="50" cy="50" r="3" fill="#ffd700"/>
-          </svg>
-        </div>
         <div id="fireworks" class="fireworks"></div>
         <div style="position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(7,4,14,0.5));"></div>
       </div>
